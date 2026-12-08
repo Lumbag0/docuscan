@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from argparse import ArgumentParser
 from utils import banner, print_error, detect_word_format, print_info
-from analyzer import Properties
+from analyzer import Properties, extract_macros
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -11,6 +11,8 @@ def main():
     """
     format = None
     properties = None
+    macros = None
+
     parser = ArgumentParser(
         prog="Docuscan",
         description="Static analyzer for docx and docm files"
@@ -47,6 +49,9 @@ def main():
             """
             file_properties = Properties(file_bytes, zpath)
             properties = file_properties.extract_properties()
+
+            if format == "docm":
+                macros = extract_macros(filename)
 
 if __name__ == "__main__":
     main()
