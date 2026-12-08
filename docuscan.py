@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from argparse import ArgumentParser
-from utils import banner, print_error, detect_word_format
+from utils import banner, print_error, detect_word_format, print_info
 from analyzer import Properties
 from pathlib import Path
 from zipfile import ZipFile
@@ -10,6 +10,7 @@ def main():
         Argument parsing
     """
     format = None
+    properties = None
     parser = ArgumentParser(
         prog="Docuscan",
         description="Static analyzer for docx and docm files"
@@ -35,13 +36,17 @@ def main():
         with open(f"{filename}", "rb") as file_bytes:
             # Auto detect the format of the word document (DOCM or DOCX)
             format = detect_word_format(file_bytes, zpath)
-            print(format)
 
             # Exit if format is invalid
             if format == None or format == "unknown":
                 print_error(f"{filename} is not a DOCX or DOCM file")
                 exit(1)
 
+            """
+                Get File Properties
+            """
+            file_properties = Properties(file_bytes, zpath)
+            properties = file_properties.extract_properties()
 
 if __name__ == "__main__":
     main()
