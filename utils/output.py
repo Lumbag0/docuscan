@@ -1,3 +1,8 @@
+"""
+    File that contains all the printing functions
+"""
+from colorama import Fore, Style
+
 def banner():
     """
         Print the banner for the program
@@ -14,3 +19,10 @@ def banner():
         Written by: Ethan Capehart, Nathan Galay
     """
     return banner
+
+def print_error(error_message:str):
+    """
+        Print an error message with "ERRROR" in the color red
+    """
+    print("[+] " + Fore.RED + "ERROR:", end=" ")
+    print(Style.RESET_ALL + error_message)

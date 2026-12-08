@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from argparse import ArgumentParser
-from utils import banner
+from utils import banner, print_error
+from pathlib import Path
 
 def main():
     """
@@ -16,6 +17,10 @@ def main():
 
     args = parser.parse_args()
     filename = args.filename
+
+    if not Path(filename).is_file():
+        print_error(f"the file {filename} does not exist")
+        exit(1)
 
     print(banner())
 
