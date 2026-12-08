@@ -24,5 +24,14 @@ def print_error(error_message:str):
     """
         Print an error message with "ERRROR" in the color red
     """
-    print("[+] " + Fore.RED + "ERROR:", end=" ")
-    print(Style.RESET_ALL + error_message)
+    red_plus = Fore.RED + "+" + Style.RESET_ALL
+    red_error = Fore.RED + "ERROR" + Style.RESET_ALL
+    print(f"[{red_plus}] {red_error}: {error_message}")
+
+def print_info(info_message:str):
+    """
+        Print an information message with "INFO" in the color blue
+    """
+    blue_plus = Fore.CYAN + "+" + Style.RESET_ALL
+    blue_info = Fore.CYAN + "INFO" + Style.RESET_ALL
+    print(f"[{blue_plus}] {blue_info}: {info_message}")
