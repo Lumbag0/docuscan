@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from argparse import ArgumentParser
-from utils import banner, print_error, detect_word_format, print_info
+from utils import banner, print_error, detect_word_format, print_info, print_properties
 from analyzer import Properties, extract_macros, Relationships
 from pathlib import Path
 from zipfile import ZipFile
@@ -65,5 +65,7 @@ def main():
         if external_urls is None:
             print_info("No external urls detected!")
 
+    print_properties(properties)
+    
 if __name__ == "__main__":
     main()

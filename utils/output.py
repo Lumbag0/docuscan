@@ -35,3 +35,18 @@ def print_info(info_message:str):
     blue_plus = Fore.CYAN + "+" + Style.RESET_ALL
     blue_info = Fore.CYAN + "INFO" + Style.RESET_ALL
     print(f"[{blue_plus}] {blue_info}: {info_message}")
+
+def print_item(item:str):
+    """
+        Prints an item with [-] (dash being green)
+    """
+    green_dash = Fore.GREEN + "-" + Style.RESET_ALL
+    print(f"[{green_dash}] {item}")
+
+def print_properties(properties:dict):
+    """
+        Print out the list of found properties
+    """
+    print("--------------------- PROPERTIES ---------------------")
+    for keys in properties.keys():
+        print_item(f"{keys}: {properties[keys]}")
