@@ -28,3 +28,5 @@ class Relationships:
 
         if self.ext_relationships.count == 0:
             return None
+
+        return self.ext_relationships

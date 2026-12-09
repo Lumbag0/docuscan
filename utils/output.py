@@ -45,8 +45,21 @@ def print_item(item:str):
 
 def print_properties(properties:dict):
     """
-        Print out the list of found properties
+        Print out the dictionary of found properties
     """
-    print("--------------------- PROPERTIES ---------------------")
+    print("------------------------------------------ PROPERTIES ------------------------------------------")
     for keys in properties.keys():
         print_item(f"{keys}: {properties[keys]}")
+    print()
+
+def print_external_urls(urls:list):
+    """
+        Print out the list of urls
+    """
+    print("---------------------------------------- URLS (DEFANGED) ---------------------------------------")
+    if urls is None:
+        print_info("No external urls detected!")
+    else:
+        for url in urls:
+            print_item(url)
+    print()

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from argparse import ArgumentParser
-from utils import banner, print_error, detect_word_format, print_info, print_properties
+from utils import banner, print_error, detect_word_format, print_info, print_properties, print_external_urls
 from analyzer import Properties, extract_macros, Relationships
 from pathlib import Path
 from zipfile import ZipFile
@@ -62,10 +62,8 @@ def main():
         relationships_cls = Relationships(zpath)
         external_urls = relationships_cls.extract_external_urls()
 
-        if external_urls is None:
-            print_info("No external urls detected!")
 
     print_properties(properties)
-    
+    print_external_urls(external_urls)
 if __name__ == "__main__":
     main()
