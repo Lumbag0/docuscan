@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from argparse import ArgumentParser
 from utils import banner, print_error, detect_word_format, print_info
-from analyzer import Properties, extract_macros
+from analyzer import Properties, extract_macros, Relationships
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -50,8 +50,20 @@ def main():
             file_properties = Properties(file_bytes, zpath)
             properties = file_properties.extract_properties()
 
-            if format == "docm":
-                macros = extract_macros(filename)
+        """
+            Macro Extraction (DOCM)
+        """
+        if format == "docm":
+            macros = extract_macros(filename)
+
+        """
+            External Relationship Identification
+        """
+        relationships_cls = Relationships(zpath)
+        external_urls = relationships_cls.extract_external_urls()
+
+        if external_urls is None:
+            print_info("No external urls detected!")
 
 if __name__ == "__main__":
     main()
