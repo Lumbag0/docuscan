@@ -6,7 +6,7 @@ ZIP_MAGIC = b"PK\x03\x04"
 DOCX_TYPE = "wordprocessingml.document.main+xml"
 DOCM_TYPE = "document.macroEnabled.main+xml"
 
-def detect_word_format(file_bytes, file_opened):
+def detect_format(file_bytes, file_opened):
     header = file_bytes.read(8)
 
     if header.startswith(ZIP_MAGIC):

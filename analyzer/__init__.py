@@ -1,3 +1,4 @@
 from .properties import Properties
-from .macros import extract_macros
 from .external_rel import Relationships
+from .macros import scan_macros
+from .embedded import scan_embedded_objects
